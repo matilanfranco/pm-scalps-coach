@@ -5,8 +5,6 @@ Combina un checklist pre-trade, el registro de cada operación con su contexto d
 
 Lo construí para uso propio: lo uso todos los días para registrar y revisar mis trades.
 
-<!-- TODO: agregar capturas o un GIF corto: pretrade, registro de trade, historial y stats -->
-
 ---
 
 ## Qué resuelve
