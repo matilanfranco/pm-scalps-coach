@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabaseClient";
+import { LS_TRADES_CACHE_KEY } from "@/lib/journalStorage";
 
 export default function Header() {
   const pathname = usePathname();
@@ -30,7 +31,7 @@ export default function Header() {
     try {
       setLoggingOut(true);
       await supabase.auth.signOut();
-      localStorage.removeItem("trades_cache_v1");
+      localStorage.removeItem(LS_TRADES_CACHE_KEY);
       router.push("/login");
       router.refresh();
     } catch (e) {

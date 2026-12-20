@@ -539,3 +539,6 @@ body {
   50% { transform: translateX(150%); }
   100% { transform: translateX(400%); }
 }
+/* Historial: hover de filas de la tabla */
+.history-row { transition: background 0.1s; }
+.history-row:hover { background: rgba(200, 146, 58, 0.04); }

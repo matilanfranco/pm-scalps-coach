@@ -5,7 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabaseClient";
 import { getTradeById } from "@/lib/tradesDb";
 import type { TradeEntry } from "@/lib/types";
-import { formatYMD, weekdayLabel, normalizeOutcome, outcomeKey } from "@/lib/helpers";
+import { formatYMD, weekdayLabel, normalizeOutcome } from "@/lib/helpers";
 
 function oc(k: string) {
   if (k==="win") return "#7dcb9a";
@@ -244,10 +244,10 @@ export default function TradeDetailPage() {
                       }
                     </Row>
                   )}
-                  {(trade as any).partialRRs?.length>0 && (
+                  {trade.partialRRs && trade.partialRRs.length > 0 && (
                     <Row label="PARCIALES">
                       <div style={{ display:"flex",flexWrap:"wrap",gap:6 }}>
-                        {(trade as any).partialRRs.map((rr:number,i:number)=>(
+                        {trade.partialRRs.map((rr:number,i:number)=>(
                           <Tag key={i} color="#7dcb9a" border="rgba(74,158,106,0.25)" bg="rgba(74,158,106,0.06)">TP{i+1}: {rr}R</Tag>
                         ))}
                       </div>
@@ -263,35 +263,35 @@ export default function TradeDetailPage() {
                       {trade.followedPlan==="yes"?"Cumplí el plan":"No cumplí"}
                     </Tag>
                   </Row>
-                  {(trade as any).confirmationCandle && (
+                  {trade.confirmationCandle && (
                     <Row label="CONFIRMACIÓN">
                       <Tag
-                        color={(trade as any).confirmationCandle === "sin-confirmacion" ? "#e08888" : "#c8923a"}
-                        border={(trade as any).confirmationCandle === "sin-confirmacion" ? "rgba(184,85,85,0.3)" : "rgba(200,146,58,0.3)"}
-                        bg={(trade as any).confirmationCandle === "sin-confirmacion" ? "rgba(184,85,85,0.08)" : "rgba(200,146,58,0.08)"}
+                        color={trade.confirmationCandle === "sin-confirmacion" ? "#e08888" : "#c8923a"}
+                        border={trade.confirmationCandle === "sin-confirmacion" ? "rgba(184,85,85,0.3)" : "rgba(200,146,58,0.3)"}
+                        bg={trade.confirmationCandle === "sin-confirmacion" ? "rgba(184,85,85,0.08)" : "rgba(200,146,58,0.08)"}
                       >
-                        {(trade as any).confirmationCandle === "sin-confirmacion" ? "Sin confirmación" : (trade as any).confirmationCandle.toUpperCase()}
+                        {trade.confirmationCandle === "sin-confirmacion" ? "Sin confirmación" : trade.confirmationCandle.toUpperCase()}
                       </Tag>
                     </Row>
                   )}
-                  {(trade as any).smtStructural !== null && (trade as any).smtStructural !== undefined && (
+                  {trade.smtStructural !== null && trade.smtStructural !== undefined && (
                     <Row label="SMT ESTRUCTURAL">
-                      <Tag color={(trade as any).smtStructural ? "#85b0e0" : "rgba(232,224,208,0.35)"} border={(trade as any).smtStructural ? "rgba(74,126,184,0.3)" : "rgba(180,140,80,0.15)"} bg={(trade as any).smtStructural ? "rgba(74,126,184,0.08)" : "transparent"}>
-                        {(trade as any).smtStructural ? "Sí · a favor" : "No"}
+                      <Tag color={trade.smtStructural ? "#85b0e0" : "rgba(232,224,208,0.35)"} border={trade.smtStructural ? "rgba(74,126,184,0.3)" : "rgba(180,140,80,0.15)"} bg={trade.smtStructural ? "rgba(74,126,184,0.08)" : "transparent"}>
+                        {trade.smtStructural ? "Sí · a favor" : "No"}
                       </Tag>
                     </Row>
                   )}
-                  {(trade as any).smtEntry !== null && (trade as any).smtEntry !== undefined && (
+                  {trade.smtEntry !== null && trade.smtEntry !== undefined && (
                     <Row label="SMT ENTRY">
-                      <Tag color={(trade as any).smtEntry ? "#85b0e0" : "rgba(232,224,208,0.35)"} border={(trade as any).smtEntry ? "rgba(74,126,184,0.3)" : "rgba(180,140,80,0.15)"} bg={(trade as any).smtEntry ? "rgba(74,126,184,0.08)" : "transparent"}>
-                        {(trade as any).smtEntry ? "Sí · M2/M5" : "No"}
+                      <Tag color={trade.smtEntry ? "#85b0e0" : "rgba(232,224,208,0.35)"} border={trade.smtEntry ? "rgba(74,126,184,0.3)" : "rgba(180,140,80,0.15)"} bg={trade.smtEntry ? "rgba(74,126,184,0.08)" : "transparent"}>
+                        {trade.smtEntry ? "Sí · M2/M5" : "No"}
                       </Tag>
                     </Row>
                   )}
-                  {(trade as any).amdPresented !== null && (trade as any).amdPresented !== undefined && (
+                  {trade.amdPresented !== null && trade.amdPresented !== undefined && (
                     <Row label="AMD PREVIO">
-                      <Tag color={(trade as any).amdPresented ? "#7dcb9a" : "rgba(232,224,208,0.35)"} border={(trade as any).amdPresented ? "rgba(74,158,106,0.3)" : "rgba(180,140,80,0.15)"} bg={(trade as any).amdPresented ? "rgba(74,158,106,0.08)" : "transparent"}>
-                        {(trade as any).amdPresented ? "Sí" : "No"}
+                      <Tag color={trade.amdPresented ? "#7dcb9a" : "rgba(232,224,208,0.35)"} border={trade.amdPresented ? "rgba(74,158,106,0.3)" : "rgba(180,140,80,0.15)"} bg={trade.amdPresented ? "rgba(74,158,106,0.08)" : "transparent"}>
+                        {trade.amdPresented ? "Sí" : "No"}
                       </Tag>
                     </Row>
                   )}

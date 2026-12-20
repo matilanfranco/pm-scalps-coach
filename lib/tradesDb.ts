@@ -1,6 +1,7 @@
 import { getSupabaseClient } from "@/lib/supabaseClient";
 import type {
-  AmDir, AmReac, HtfStruct, M15Struct, CisdDir, LevelLabel, ContextTag
+  AmDir, AmReac, HtfStruct, M15Struct, CisdDir, LevelLabel, ContextTag,
+  ConfirmationCandle, SetupTag,
 } from "@/lib/types";
 
 function sb() {
@@ -234,37 +235,36 @@ export async function getTradeById(userId: string, tradeId: string) {
   return mapRow(data);
 }
 
-export async function updateTrade(
-  tradeId: string,
-  patch: {
-    createdAt?: number;
-    tradeTime?: string;
-    tradeSide?: "BUY" | "SELL";
-    followedPlan?: "yes" | "no";
-    rr?: number | null;
-    outcome?: "win" | "loss" | "be" | "unknown";
-    setupTag?: string;
-    note?: string;
-    instrument?: "ES" | "NQ";
-    helped?: boolean;
-    tradeTaken?: "yes" | "no";
-    // ─── Nuevo contexto ─────────────────────────
-    amDir?: AmDir;
-    amSweepNivel?: LevelLabel;
-    amReac?: AmReac;
-    htfStruct?: HtfStruct;
-    pmSweepNivel?: LevelLabel;
-    pmReac?: AmReac;
-    m15Struct?: M15Struct;
-    cisdDir?: CisdDir;
-    contextTag?: ContextTag;
-    htfAligned?: boolean | null;
-    confirmationCandle?: "m5" | "m2" | "sin-confirmacion" | null;
-    smtStructural?: boolean | null;
-    smtEntry?: boolean | null;
-    amdPresented?: boolean | null;
-  }
-) {
+export type TradePatch = {
+  createdAt?: number;
+  tradeTime?: string;
+  tradeSide?: "BUY" | "SELL";
+  followedPlan?: "yes" | "no";
+  rr?: number | null;
+  outcome?: "win" | "loss" | "be" | "unknown";
+  setupTag?: SetupTag;
+  note?: string;
+  instrument?: "ES" | "NQ";
+  helped?: boolean;
+  tradeTaken?: "yes" | "no";
+  // ─── Contexto ───────────────────────────────
+  amDir?: AmDir;
+  amSweepNivel?: LevelLabel;
+  amReac?: AmReac;
+  htfStruct?: HtfStruct;
+  pmSweepNivel?: LevelLabel;
+  pmReac?: AmReac;
+  m15Struct?: M15Struct;
+  cisdDir?: CisdDir;
+  contextTag?: ContextTag;
+  htfAligned?: boolean | null;
+  confirmationCandle?: ConfirmationCandle;
+  smtStructural?: boolean | null;
+  smtEntry?: boolean | null;
+  amdPresented?: boolean | null;
+};
+
+export async function updateTrade(tradeId: string, patch: TradePatch) {
   const payload: Record<string, any> = {};
 
   if (patch.createdAt !== undefined)    payload.created_at    = new Date(patch.createdAt).toISOString();

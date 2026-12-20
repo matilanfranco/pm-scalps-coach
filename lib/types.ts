@@ -36,12 +36,20 @@ export type LevelLabel =
   | "Weekly H" | "Weekly L"
   | null;
 
-export type ContextTag =
-  | "CONT-AM"
-  | "CONT-AM-SWEEP"
-  | "REVERSAL-SWEEP"
-  | "REVERSAL-NO-SWEEP"
-  | null;
+export const LEVEL_LABELS = [
+  "PDH", "PDL", "London H", "London L", "Asia H", "Asia L", "Weekly H", "Weekly L",
+] as const;
+
+export const CONTEXT_TAGS = [
+  "CONT-AM",
+  "CONT-AM-SWEEP",
+  "REVERSAL-SWEEP",
+  "REVERSAL-NO-SWEEP",
+] as const;
+
+export type ContextTag = (typeof CONTEXT_TAGS)[number] | null;
+
+export type ConfirmationCandle = "m5" | "m2" | "sin-confirmacion" | null;
 
 // ─────────────────────────────────────────────────
 
@@ -86,6 +94,12 @@ export type TradeEntry = {
   cisdDir: CisdDir;
   contextTag: ContextTag;
   htfAligned: boolean | null;
+
+  // confluencias
+  confirmationCandle?: ConfirmationCandle;
+  smtStructural?: boolean | null;
+  smtEntry?: boolean | null;
+  amdPresented?: boolean | null;
   // ────────────────────────────────────────────────
 
   // trade
